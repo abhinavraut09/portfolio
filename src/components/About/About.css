@@ -1,0 +1,143 @@
+/* About.css */
+
+.about {
+  background: var(--bg-secondary);
+  position: relative;
+}
+
+/* Subtle diagonal divider */
+.about::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: var(--bg-primary);
+  clip-path: polygon(0 0, 100% 0, 100% 30%, 0 100%);
+}
+
+/* ─── Grid ─────────────────────────────────── */
+.about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* ─── Text ─────────────────────────────────── */
+.about__heading {
+  margin-bottom: 28px;
+}
+
+.about__heading em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.about__para {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.85;
+  margin-bottom: 20px;
+}
+
+.about__quote {
+  border-left: 3px solid var(--accent);
+  padding-left: 20px;
+  margin-top: 32px;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--text-primary);
+  opacity: 0.7;
+}
+
+/* ─── Card ─────────────────────────────────── */
+.about__card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about__card:hover {
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-accent);
+}
+
+/* Card header — mimics a code editor title bar */
+.about__card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.about__card-title {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.about__card-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.about__card-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+.about__card-dots span:nth-child(1) { background: #ff5f57; }
+.about__card-dots span:nth-child(2) { background: #febc2e; }
+.about__card-dots span:nth-child(3) { background: #28c840; }
+
+/* Info list */
+.about__info-list {
+  list-style: none;
+  padding: 20px;
+}
+
+.about__info-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.88rem;
+}
+
+.about__info-item:last-child { border-bottom: none; }
+
+.about__info-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.about__info-value {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.about__cv-btn {
+  margin: 0 20px 20px;
+  width: calc(100% - 40px);
+  justify-content: center;
+}
+
+/* ─── Responsive ───────────────────────────── */
+@media (max-width: 900px) {
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+}
